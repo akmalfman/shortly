@@ -97,7 +97,7 @@ cmd/api/
 - [x] HTTP server dan endpoint dasar
 - [x] Buat short link (penyimpanan di memori)
 - [x] Redirect `GET /{code}`
-- [ ] Pecah kode ke struktur package (handler, service, store)
+- [x] Pecah kode ke struktur package (handler, service, store)
 - [ ] Penyimpanan ke PostgreSQL
 - [ ] Custom alias dan expiry
 - [ ] Autentikasi (register, login, JWT)
