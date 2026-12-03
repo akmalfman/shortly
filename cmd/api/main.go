@@ -32,6 +32,13 @@ func (s *Store) Save(l Link) {
 	s.links[l.Code] = l
 }
 
+func (s *Store) Get(code string) (Link, bool) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	l, ok := s.links[code]
+	return l, ok
+}
+
 // Helper
 const alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
@@ -76,6 +83,18 @@ func (s *Server) createLink(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(link)
 }
 
+func (s *Server) redirect(w http.ResponseWriter, r *http.Request) {
+	code := r.PathValue("code")
+
+	link, ok := s.store.Get(code)
+	if !ok {
+		http.NotFound(w, r)
+		return
+	}
+
+	http.Redirect(w, r, link.TargetURL, http.StatusFound)
+}
+
 // Main
 func main() {
 	srv := &Server{store: NewStore()}
@@ -93,6 +112,7 @@ func main() {
 		fmt.Fprintf(w, "Hello, %s!\n", name)
 	})
 	mux.HandleFunc("POST /api/links", srv.createLink)
+	mux.HandleFunc("GET /{code}", srv.redirect)
 
 	log.Println("Listening on :8080")
 	log.Fatal(http.ListenAndServe(":8080", mux))
