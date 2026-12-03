@@ -21,7 +21,7 @@ Saat ini masih berupa API sederhana dengan penyimpanan di memori; database dan f
 ## Menjalankan
 
 ```bash
-git clone https://github.com/<username>/shortly.git
+git clone https://github.com/akmalfman/shortly.git
 cd shortly
 go run ./cmd/api
 ```
